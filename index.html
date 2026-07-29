@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Campaign Leads Tracker for IBO registrations and lead submissions."
+  >
+
+  <title>Campaign Leads Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       PAGE HEADER
+  ====================================================== -->
+  <header class="site-header">
+    <div class="container header-content">
+
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          CT
+        </div>
+
+        <div>
+          <h1>Campaign Leads Tracker</h1>
+          <p>IBO registration and lead activity management</p>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- =====================================================
+       MAIN CONTENT
+  ====================================================== -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- INTRODUCTION -->
+      <section class="hero-section">
+        <span class="eyebrow">Campaign Management</span>
+
+        <h2>Register IBOs and submit campaign leads</h2>
+
+        <p>
+          Choose the required entry type below. IBO registrations and lead
+          entries will be saved in separate Google Sheets automatically.
+        </p>
+      </section>
+
+
+      <!-- ENTRY TYPE SELECTOR -->
+      <section
+        class="entry-selector"
+        aria-label="Select entry type"
+      >
+
+        <button
+          type="button"
+          class="entry-option active"
+          id="showIboFormBtn"
+          data-form="ibo"
+          aria-pressed="true"
+        >
+          <span class="entry-icon" aria-hidden="true">👤</span>
+
+          <span class="entry-option-text">
+            <strong>Register IBO</strong>
+            <small>Add a new IBO to the master list</small>
+          </span>
+        </button>
+
+
+        <button
+          type="button"
+          class="entry-option"
+          id="showLeadFormBtn"
+          data-form="lead"
+          aria-pressed="false"
+        >
+          <span class="entry-icon" aria-hidden="true">📋</span>
+
+          <span class="entry-option-text">
+            <strong>Add Leads</strong>
+            <small>Submit up to five leads for an IBO</small>
+          </span>
+        </button>
+
+      </section>
+
+
+      <!-- =================================================
+           IBO REGISTRATION FORM
+      ================================================== -->
+      <section
+        class="form-card"
+        id="iboFormSection"
+      >
+
+        <div class="form-card-header">
+          <div>
+            <span class="section-label">IBO Registration</span>
+            <h3>Register a new IBO</h3>
+            <p>
+              Enter the IBO details below. Fields marked with an asterisk are
+              required.
+            </p>
+          </div>
+
+          <div class="form-step-badge">
+            IBO
+          </div>
+        </div>
+
+
+        <form
+          id="iboRegistrationForm"
+          class="tracker-form"
+          novalidate
+        >
+
+          <input
+            type="hidden"
+            name="entryType"
+            value="IBO_REGISTRATION"
+          >
+
+
+          <div class="form-grid">
+
+            <!-- IBO NAME -->
+            <div class="form-group">
+              <label for="iboName">
+                Name
+                <span class="required">*</span>
+              </label>
+
+              <input
+                type="text"
+                id="iboName"
+                name="iboName"
+                placeholder="Enter full name"
+                autocomplete="name"
+                maxlength="100"
+                required
+              >
+
+              <small class="field-error" id="iboNameError"></small>
+            </div>
+
+
+            <!-- IBO ID -->
+            <div class="form-group">
+              <label for="iboId">
+                IBO ID
+                <span class="required">*</span>
+              </label>
+
+              <input
+                type="text"
+                id="iboId"
+                name="iboId"
+                placeholder="Example: IBO10001"
+                maxlength="50"
+                autocomplete="off"
+                required
+              >
+
+              <small class="field-help">
+                Enter the official and unique IBO identification number.
+              </small>
+
+              <small class="field-error" id="iboIdError"></small>
+            </div>
+
+
+            <!-- CONTACT -->
+            <div class="form-group">
+              <label for="iboContact">
+                Contact Number
+                <span class="required">*</span>
+              </label>
+
+              <input
+                type="tel"
+                id="iboContact"
+                name="iboContact"
+                placeholder="Enter 10-digit mobile number"
+                inputmode="numeric"
+                autocomplete="tel"
+                maxlength="15"
+                required
+              >
+
+              <small class="field-error" id="iboContactError"></small>
+            </div>
+
+
+            <!-- CITY -->
+            <div class="form-group">
+              <label for="iboCity">
+                City
+                <span class="required">*</span>
+              </label>
+
+              <input
+                type="text"
+                id="iboCity"
+                name="iboCity"
+                placeholder="Enter city"
+                autocomplete="address-level2"
+                maxlength="80"
+                required
+              >
+
+              <small class="field-error" id="iboCityError"></small>
+            </div>
+
+
+            <!-- ADDRESS -->
+            <div class="form-group full-width">
+              <label for="iboAddress">
+                Address
+                <span class="required">*</span>
+              </label>
+
+              <textarea
+                id="iboAddress"
+                name="iboAddress"
+                rows="4"
+                placeholder="Enter complete address"
+                autocomplete="street-address"
+                maxlength="300"
+                required
+              ></textarea>
+
+              <div class="field-meta">
+                <small class="field-error" id="iboAddressError"></small>
+                <small class="character-count">
+                  <span id="iboAddressCount">0</span>/300
+                </small>
+              </div>
+            </div>
+
+          </div>
+
+
+          <div
+            class="form-message"
+            id="iboFormMessage"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+
+          <div class="form-actions">
+
+            <button
+              type="reset"
+              class="btn btn-secondary"
+              id="resetIboFormBtn"
+            >
+              Clear Form
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="submitIboBtn"
+            >
+              <span class="button-text">Register IBO</span>
+              <span class="button-loader" hidden></span>
+            </button>
+
+          </div>
+
+        </form>
+      </section>
+
+
+      <!-- =================================================
+           LEAD ENTRY FORM
+      ================================================== -->
+      <section
+        class="form-card"
+        id="leadFormSection"
+        hidden
+      >
+
+        <div class="form-card-header">
+          <div>
+            <span class="section-label">Lead Entry</span>
+            <h3>Submit campaign leads</h3>
+            <p>
+              Enter the IBO ID and add between one and five lead records.
+            </p>
+          </div>
+
+          <div class="form-step-badge">
+            Leads
+          </div>
+        </div>
+
+
+        <form
+          id="leadEntryForm"
+          class="tracker-form"
+          novalidate
+        >
+
+          <input
+            type="hidden"
+            name="entryType"
+            value="LEAD_ENTRY"
+          >
+
+
+          <!-- IBO INFORMATION -->
+          <div class="subsection">
+
+            <div class="subsection-heading">
+              <div>
+                <span class="subsection-number">1</span>
+              </div>
+
+              <div>
+                <h4>IBO Information</h4>
+                <p>
+                  Every lead submitted below will be linked to this IBO ID.
+                </p>
+              </div>
+            </div>
+
+
+            <div class="form-grid">
+
+              <div class="form-group">
+                <label for="leadIboId">
+                  IBO ID
+                  <span class="required">*</span>
+                </label>
+
+                <input
+                  type="text"
+                  id="leadIboId"
+                  name="iboId"
+                  placeholder="Enter registered IBO ID"
+                  maxlength="50"
+                  autocomplete="off"
+                  required
+                >
+
+                <small class="field-help">
+                  The IBO ID must already exist in the IBO Master sheet.
+                </small>
+
+                <small class="field-error" id="leadIboIdError"></small>
+              </div>
+
+
+              <div class="form-group">
+                <label for="leadCount">
+                  Number of Leads
+                  <span class="required">*</span>
+                </label>
+
+                <select
+                  id="leadCount"
+                  name="leadCount"
+                  required
+                >
+                  <option value="1">1 Lead</option>
+                  <option value="2">2 Leads</option>
+                  <option value="3">3 Leads</option>
+                  <option value="4">4 Leads</option>
+                  <option value="5">5 Leads</option>
+                </select>
+
+                <small class="field-help">
+                  You can submit a maximum of five leads at once.
+                </small>
+              </div>
+
+            </div>
+          </div>
+
+
+          <!-- LEADS CONTAINER -->
+          <div class="subsection">
+
+            <div class="subsection-heading">
+              <div>
+                <span class="subsection-number">2</span>
+              </div>
+
+              <div>
+                <h4>Lead Details</h4>
+                <p>
+                  Complete all required details for each lead.
+                </p>
+              </div>
+            </div>
+
+
+            <div id="leadsContainer">
+
+              <!-- ==========================================
+                   LEAD 1
+              =========================================== -->
+              <article
+                class="lead-card"
+                data-lead-index="1"
+              >
+
+                <div class="lead-card-header">
+                  <div>
+                    <span class="lead-number">Lead 1</span>
+                    <h5>Lead Information</h5>
+                  </div>
+
+                  <span class="required-badge">Required</span>
+                </div>
+
+
+                <div class="form-grid">
+
+                  <div class="form-group">
+                    <label for="leadName1">
+                      Lead Name
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="text"
+                      id="leadName1"
+                      name="leadName1"
+                      data-field="name"
+                      placeholder="Enter lead's full name"
+                      autocomplete="off"
+                      maxlength="100"
+                      required
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadName1Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group">
+                    <label for="leadContact1">
+                      Contact Number
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="tel"
+                      id="leadContact1"
+                      name="leadContact1"
+                      data-field="contact"
+                      placeholder="Enter mobile number"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      maxlength="15"
+                      required
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadContact1Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group full-width">
+                    <label for="leadAddress1">
+                      Address
+                      <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                      id="leadAddress1"
+                      name="leadAddress1"
+                      data-field="address"
+                      rows="3"
+                      placeholder="Enter lead's address"
+                      maxlength="300"
+                      required
+                    ></textarea>
+
+                    <div class="field-meta">
+                      <small
+                        class="field-error"
+                        id="leadAddress1Error"
+                      ></small>
+
+                      <small class="character-count">
+                        <span id="leadAddress1Count">0</span>/300
+                      </small>
+                    </div>
+                  </div>
+
+                </div>
+              </article>
+
+
+              <!-- ==========================================
+                   LEAD 2
+              =========================================== -->
+              <article
+                class="lead-card"
+                data-lead-index="2"
+                hidden
+              >
+
+                <div class="lead-card-header">
+                  <div>
+                    <span class="lead-number">Lead 2</span>
+                    <h5>Lead Information</h5>
+                  </div>
+
+                  <span class="required-badge">Required</span>
+                </div>
+
+
+                <div class="form-grid">
+
+                  <div class="form-group">
+                    <label for="leadName2">
+                      Lead Name
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="text"
+                      id="leadName2"
+                      name="leadName2"
+                      data-field="name"
+                      placeholder="Enter lead's full name"
+                      autocomplete="off"
+                      maxlength="100"
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadName2Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group">
+                    <label for="leadContact2">
+                      Contact Number
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="tel"
+                      id="leadContact2"
+                      name="leadContact2"
+                      data-field="contact"
+                      placeholder="Enter mobile number"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      maxlength="15"
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadContact2Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group full-width">
+                    <label for="leadAddress2">
+                      Address
+                      <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                      id="leadAddress2"
+                      name="leadAddress2"
+                      data-field="address"
+                      rows="3"
+                      placeholder="Enter lead's address"
+                      maxlength="300"
+                    ></textarea>
+
+                    <div class="field-meta">
+                      <small
+                        class="field-error"
+                        id="leadAddress2Error"
+                      ></small>
+
+                      <small class="character-count">
+                        <span id="leadAddress2Count">0</span>/300
+                      </small>
+                    </div>
+                  </div>
+
+                </div>
+              </article>
+
+
+              <!-- ==========================================
+                   LEAD 3
+              =========================================== -->
+              <article
+                class="lead-card"
+                data-lead-index="3"
+                hidden
+              >
+
+                <div class="lead-card-header">
+                  <div>
+                    <span class="lead-number">Lead 3</span>
+                    <h5>Lead Information</h5>
+                  </div>
+
+                  <span class="required-badge">Required</span>
+                </div>
+
+
+                <div class="form-grid">
+
+                  <div class="form-group">
+                    <label for="leadName3">
+                      Lead Name
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="text"
+                      id="leadName3"
+                      name="leadName3"
+                      data-field="name"
+                      placeholder="Enter lead's full name"
+                      autocomplete="off"
+                      maxlength="100"
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadName3Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group">
+                    <label for="leadContact3">
+                      Contact Number
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="tel"
+                      id="leadContact3"
+                      name="leadContact3"
+                      data-field="contact"
+                      placeholder="Enter mobile number"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      maxlength="15"
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadContact3Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group full-width">
+                    <label for="leadAddress3">
+                      Address
+                      <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                      id="leadAddress3"
+                      name="leadAddress3"
+                      data-field="address"
+                      rows="3"
+                      placeholder="Enter lead's address"
+                      maxlength="300"
+                    ></textarea>
+
+                    <div class="field-meta">
+                      <small
+                        class="field-error"
+                        id="leadAddress3Error"
+                      ></small>
+
+                      <small class="character-count">
+                        <span id="leadAddress3Count">0</span>/300
+                      </small>
+                    </div>
+                  </div>
+
+                </div>
+              </article>
+
+
+              <!-- ==========================================
+                   LEAD 4
+              =========================================== -->
+              <article
+                class="lead-card"
+                data-lead-index="4"
+                hidden
+              >
+
+                <div class="lead-card-header">
+                  <div>
+                    <span class="lead-number">Lead 4</span>
+                    <h5>Lead Information</h5>
+                  </div>
+
+                  <span class="required-badge">Required</span>
+                </div>
+
+
+                <div class="form-grid">
+
+                  <div class="form-group">
+                    <label for="leadName4">
+                      Lead Name
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="text"
+                      id="leadName4"
+                      name="leadName4"
+                      data-field="name"
+                      placeholder="Enter lead's full name"
+                      autocomplete="off"
+                      maxlength="100"
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadName4Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group">
+                    <label for="leadContact4">
+                      Contact Number
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="tel"
+                      id="leadContact4"
+                      name="leadContact4"
+                      data-field="contact"
+                      placeholder="Enter mobile number"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      maxlength="15"
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadContact4Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group full-width">
+                    <label for="leadAddress4">
+                      Address
+                      <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                      id="leadAddress4"
+                      name="leadAddress4"
+                      data-field="address"
+                      rows="3"
+                      placeholder="Enter lead's address"
+                      maxlength="300"
+                    ></textarea>
+
+                    <div class="field-meta">
+                      <small
+                        class="field-error"
+                        id="leadAddress4Error"
+                      ></small>
+
+                      <small class="character-count">
+                        <span id="leadAddress4Count">0</span>/300
+                      </small>
+                    </div>
+                  </div>
+
+                </div>
+              </article>
+
+
+              <!-- ==========================================
+                   LEAD 5
+              =========================================== -->
+              <article
+                class="lead-card"
+                data-lead-index="5"
+                hidden
+              >
+
+                <div class="lead-card-header">
+                  <div>
+                    <span class="lead-number">Lead 5</span>
+                    <h5>Lead Information</h5>
+                  </div>
+
+                  <span class="required-badge">Required</span>
+                </div>
+
+
+                <div class="form-grid">
+
+                  <div class="form-group">
+                    <label for="leadName5">
+                      Lead Name
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="text"
+                      id="leadName5"
+                      name="leadName5"
+                      data-field="name"
+                      placeholder="Enter lead's full name"
+                      autocomplete="off"
+                      maxlength="100"
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadName5Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group">
+                    <label for="leadContact5">
+                      Contact Number
+                      <span class="required">*</span>
+                    </label>
+
+                    <input
+                      type="tel"
+                      id="leadContact5"
+                      name="leadContact5"
+                      data-field="contact"
+                      placeholder="Enter mobile number"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      maxlength="15"
+                    >
+
+                    <small
+                      class="field-error"
+                      id="leadContact5Error"
+                    ></small>
+                  </div>
+
+
+                  <div class="form-group full-width">
+                    <label for="leadAddress5">
+                      Address
+                      <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                      id="leadAddress5"
+                      name="leadAddress5"
+                      data-field="address"
+                      rows="3"
+                      placeholder="Enter lead's address"
+                      maxlength="300"
+                    ></textarea>
+
+                    <div class="field-meta">
+                      <small
+                        class="field-error"
+                        id="leadAddress5Error"
+                      ></small>
+
+                      <small class="character-count">
+                        <span id="leadAddress5Count">0</span>/300
+                      </small>
+                    </div>
+                  </div>
+
+                </div>
+              </article>
+
+            </div>
+          </div>
+
+
+          <!-- SUBMISSION SUMMARY -->
+          <div class="submission-summary">
+            <div>
+              <span>Leads to be submitted</span>
+              <strong id="leadSubmissionCount">1</strong>
+            </div>
+
+            <p>
+              Each lead will be saved as a separate row with the same IBO ID.
+            </p>
+          </div>
+
+
+          <div
+            class="form-message"
+            id="leadFormMessage"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+
+          <div class="form-actions">
+
+            <button
+              type="reset"
+              class="btn btn-secondary"
+              id="resetLeadFormBtn"
+            >
+              Clear Form
+            </button>
+
+            <button
+              type="submit"
+              class="btn btn-primary"
+              id="submitLeadsBtn"
+            >
+              <span class="button-text">Submit Leads</span>
+              <span class="button-loader" hidden></span>
+            </button>
+
+          </div>
+
+        </form>
+      </section>
+
+
+      <!-- PRIVACY NOTICE -->
+      <section class="information-box">
+        <div class="information-icon" aria-hidden="true">
+          🔒
+        </div>
+
+        <div>
+          <h4>Data Protection Notice</h4>
+
+          <p>
+            Only enter campaign-related information that you are authorised to
+            collect. Submitted data will be stored in the connected Google
+            Sheet.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+
+  <!-- =====================================================
+       SUCCESS MODAL
+  ====================================================== -->
+  <div
+    class="modal-overlay"
+    id="successModal"
+    hidden
+  >
+
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="successModalTitle"
+    >
+
+      <div class="success-icon" aria-hidden="true">
+        ✓
+      </div>
+
+      <h3 id="successModalTitle">
+        Submission Successful
+      </h3>
+
+      <p id="successModalMessage">
+        Your information has been submitted successfully.
+      </p>
+
+      <button
+        type="button"
+        class="btn btn-primary"
+        id="closeSuccessModalBtn"
+      >
+        Done
+      </button>
+
+    </div>
+  </div>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        © <span id="currentYear"></span> Campaign Leads Tracker.
+        All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+
+  <noscript>
+    <div class="noscript-warning">
+      JavaScript must be enabled to use the Campaign Leads Tracker.
+    </div>
+  </noscript>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
